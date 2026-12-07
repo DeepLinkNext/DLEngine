@@ -7,7 +7,7 @@
   "ServerHost": "server.example.org",
   "SshPort": 22,
   "UserName": "tester",
-  "RemotePath": "/srv/DeepLinkEngine/tools/acceptance-ui"
+  "RemotePath": "/srv/DLEngine/tools/acceptance-ui"
 }
 ```
 
@@ -26,7 +26,7 @@ powershell -ExecutionPolicy Bypass -File .\launcher.ps1 -LocalPort 18081
 将示例中的用户名、主机、SSH 端口和远程目录换成现场值。在 Windows 的 PowerShell 中先启动服务器端 UI，再保持运行第二条命令的窗口开启。
 
 ```powershell
-ssh -p 22 tester@server.example.org 'cd /srv/DeepLinkEngine/tools/acceptance-ui && bash ./run.sh --background 8081'
+ssh -p 22 tester@server.example.org 'cd /srv/DLEngine/tools/acceptance-ui && bash ./run.sh --background 8081'
 ```
 
 ```powershell

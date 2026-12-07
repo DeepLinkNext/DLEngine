@@ -1,6 +1,6 @@
 # 单组实验：引擎实例与 RIDE 控制器
 
-在能管理本站引擎进程、访问 RIDE 和服务端点的 Linux 执行机上，进入 DeepLinkEngine 根目录。每条 benchmark 命令独立完成一组实验。引擎版本、初始实例数和每实例 TP 属于数据面；RIDE 按逗号分隔的类型集合启动控制器。省略 `--controllers` 即运行引擎基线。
+在能管理本站引擎进程、访问 RIDE 和服务端点的 Linux 执行机上，进入 DLEngine 根目录。每条 benchmark 命令独立完成一组实验。引擎版本、初始实例数和每实例 TP 属于数据面；RIDE 按逗号分隔的类型集合启动控制器。省略 `--controllers` 即运行引擎基线。
 
 ```bash
 common=(--config experiments/mmlu-pro-200-out256.json --site sites/local.json --replicas 1 --tp 2)
@@ -56,7 +56,7 @@ Instance 的自动扩缩依赖真实可控的模型作业、请求排空和 KV �
 
 ## Control Plane §4.1 成对认证
 
-在执行机选定包含对应一键入口的 request-throttling-controller checkout。两个 DeepLinkEngine 启动器把参数、当前目录和退出码原样交给限流层仓库的实验入口。两边共用同一套匹配、复算、门禁和报告代码。
+在执行机选定包含对应一键入口的 request-throttling-controller checkout。两个 DLEngine 启动器把参数、当前目录和退出码原样交给限流层仓库的实验入口。两边共用同一套匹配、复算、门禁和报告代码。
 
 ```bash
 export VLLM_HUST_CONTROLLER_ROOT=/workspace/request-throttling-controller

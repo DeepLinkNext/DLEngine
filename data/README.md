@@ -1,6 +1,8 @@
 # 固定五项数据正文
 
-数据包与源码同属本仓库，统一入口为 [固定数据 Release](https://github.com/DeepLinkNext/DeepLinkEngine/releases/tag/fixed-five-data-20261120-v1)。[bundles.json](bundles.json) 锁定每包大小、SHA-256、原始文件及逐文件校验值。
+数据包与源码同属本仓库，统一入口为 [固定数据 Release](https://github.com/DeepLinkNext/DLEngine/releases/tag/fixed-five-data-20261120-v1)。[bundles.json](bundles.json) 锁定每包大小、SHA-256、原始文件及逐文件校验值。
+
+仓库更名后，冻结清单和数据声明仍保留发布时的名称、资源编号和哈希。[固定样本说明](../datasets/README.md)也在 [SHA-256 清单](../datasets/SHA256SUMS)内，须保留原文。手动下载请使用上面的 DLEngine 链接，保留原文件名和校验值。
 
 | 数据包 | 实际内容 | 执行范围 |
 | --- | --- | --- |

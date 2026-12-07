@@ -1,20 +1,22 @@
-# DeepLinkEngine
+# DLEngine
 
-面向昇腾的推理引擎，提供自动环境准备、安装、推理服务和调用示例。引擎源码随发行包提供。
+DLEngine 提供昇腾推理服务、安装和评测入口。引擎由 [vLLM-HUST Engine](https://github.com/vLLM-HUST/vllm-hust-engine) 通过 PyPI 发布，源码随发行包提供。
 
 ## 安装与使用
 
-默认安装和测试 [vLLM-HUST-Engine](https://pypi.org/project/vllm-hust-engine/) 最新稳定发行版。当前稳定版 R10 修订版 2026.11.24.10 面向 Qwen3.5-35B-A3B BF16／TP2，启用 3072 混合图。适用于 CPython 3.12、Linux ARM64、CANN 9.1.0 和双昇腾 910B2。准备系统环境和模型权重后执行。也可以[下载源码归档](https://api.github.com/repos/DeepLinkNext/DeepLinkEngine/tarball/main)。
+新安装默认从 [PyPI](https://pypi.org/project/vllm-hust-engine/) 选择最新稳定版。当前为 [R11 `2026.11.26.11`](engine/versions/2026.11.26.11.md)。标准配置使用 Qwen3.5-35B-A3B BF16、TP2 和 `steady-mixed-1536`。在 Linux ARM64 上准备 CPython 3.12、CANN 9.1.0、驱动、两张昇腾 910B2 和模型权重。也可[下载仓库源码](https://api.github.com/repos/DeepLinkNext/DLEngine/tarball/main)。
 
 ```sh
-git clone https://github.com/DeepLinkNext/DeepLinkEngine.git
-cd DeepLinkEngine
+git clone https://github.com/DeepLinkNext/DLEngine.git
+cd DLEngine
 python deeplink.py install --out /workspace/deeplink-install
 python deeplink.py serve --installation /workspace/deeplink-install \
   --model /models/Qwen3.5-35B-A3B --physical-devices 0,7
 ```
 
-新安装默认选择最新稳定版，并保存本次版本与校验记录；服务和失败恢复沿用该版本。复现历史版本可加 `--engine-version VERSION`。
+已有工作副本可以保留原目录名，在实际仓库根目录执行命令。若 `origin` 指向更名前的上游，可运行 `git remote set-url origin https://github.com/DeepLinkNext/DLEngine.git`。入口 `deeplink.py`、包名 `vllm-hust-engine` 和 `DEEPLINKENGINE_*` 环境变量保持不变。
+
+要锁定 R11，安装时加 `--engine-version 2026.11.26.11`，新评测在 `evaluation.json` 中设置 `"engine_version": "2026.11.26.11"`。已有安装和恢复任务沿用原版本。升级请使用新的输出目录。需要确认实际版本时，查看输出目录中的 `engine-selection.json`。
 
 安装会自动准备独立 Python 环境、补齐依赖并核验文件。卡号填写实际分配的两张物理卡，逻辑卡号自动探测。服务默认监听 `127.0.0.1:8000`，提供 OpenAI 兼容接口：
 
@@ -22,13 +24,13 @@ python deeplink.py serve --installation /workspace/deeplink-install \
 python examples/chat.py "你好，请介绍一下自己"
 ```
 
-[安装与服务配置](engine/README.md) · [R10 发行说明](https://pypi.org/project/vllm-hust-engine/2026.11.24.10/) · [R10 运行包](https://github.com/vLLM-HUST/vllm-hust-website/releases/tag/engine-wheels-r10-v1) · [引擎官网](https://vllm-hust.sage.org.ai/engine.html)
-
-R11 `2026.11.26.11` 已发布，35B 默认采用 `steady-mixed-1536`。35B 全量 4.1–4.4 四项均达成，4.3 按原 1.25× 通过。 [R11 稳定版和安装说明](engine/versions/2026.11.26.11.md)
+[安装与服务配置](engine/README.md) · [R11 发行说明](engine/versions/2026.11.26.11.md) · [R11 ARM64 运行包](https://github.com/vLLM-HUST/vllm-hust-website/releases/tag/engine-wheels-r11-v1) · [引擎官网](https://vllm-hust.sage.org.ai/engine.html)
 
 ## 测试与报告
 
-2026.11.24.10 的 Qwen3.5-35B-A3B BF16 TP2 已完成固定 original018 同卡全量验收。4.1、4.2、4.4 两档达标。4.3 的 16K 里程碑达标，32K 五个窗口的 TTFT P95 波动为 2.031 倍，超过 2 倍结题门槛。4K–8K、16K–24K、32K–48K 专项使用 Terminal-Bench 2.1 公开历史离线回放，并发 8。 [本轮完整结果](https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/70330385dfff597e1f7b83af6768d0356fd51f42/reports/r10-35b-paired-full-20261125/README.md) · [复算来源与哈希](evidence/r10-35b-full-acceptance-20261125.json) · [发行版及早期 V5 记录](engine/versions/2026.11.24.10.md)
+**R11** 的 35B 标准配置通过 [4.1–4.4 全量验收](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/c78d19ee59ee907d737c40674d58b3977c72997d/reports/r11-35b-steady-mixed-1536-full-20261126/README.md)。4.1 有效算力效率下界为 96.47%，4.3 按原 1.25 倍门槛通过。该结果仅适用于报告中的 35B 工况。9B 与 Intern-S2-Preview 的运行时见[多模型配置](https://github.com/vLLM-HUST/vllm-hust-engine/blob/main/model-profiles/r11/README.md)。
+
+**历史 R10 修订版** `2026.11.24.10` 的 Qwen3.5-35B-A3B BF16 TP2 已完成固定 original018 同卡全量验收。4.1、4.2、4.4 两档达标。4.3 的 16K 里程碑达标，32K 五个窗口的 TTFT P95 波动为 2.031 倍，超过 2 倍结题门槛。4K–8K、16K–24K、32K–48K 专项使用 Terminal-Bench 2.1 公开历史离线回放，并发 8。 [本轮完整结果](https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/70330385dfff597e1f7b83af6768d0356fd51f42/reports/r10-35b-paired-full-20261125/README.md) · [复算来源与哈希](evidence/r10-35b-full-acceptance-20261125.json) · [发行版及早期 V5 记录](engine/versions/2026.11.24.10.md)
 
 单组实验用 `--engine` 选择 B0/B1，用 `--controllers kv-control,instance-scaling` 选择 RIDE 控制器；省略即运行引擎基线。见 [单组实验命令与站点配置](benchmark/unified-commands.md)。
 
@@ -85,10 +87,10 @@ coder ssh vllm-hust-midterm-repro-01
 
 ### 4. 在工作区 Linux 终端启动或确认 UI 服务
 
-在第 3 步进入的远程终端执行。`run.sh --background` 会复用已在运行的实验台，服务未运行时会在后台启动。健康检查返回 `status: ok` 后即可退出远程终端。
+在第 3 步进入的远程终端执行。将下面的仓库目录替换为工作区实际路径，已有工作副本可以继续使用原目录。`run.sh --background` 会复用已在运行的实验台，服务未运行时会在后台启动。健康检查返回 `status: ok` 后即可退出远程终端。
 
 ```bash
-cd /root/test/DeepLinkEngine/tools/acceptance-ui && \
+cd /root/test/DLEngine/tools/acceptance-ui && \
   bash ./run.sh --background 8081 && \
   curl --noproxy '*' -fsS --max-time 5 http://127.0.0.1:8081/api/health
 ```

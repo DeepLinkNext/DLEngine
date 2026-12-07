@@ -1,6 +1,6 @@
 # 一键验收示例 · 物理 NPU 0、1
 
-本例在 `/root/.deeplinkengine-validation` 执行。仓库位于 `/root/DeepLinkEngine`，模型权重位于 `/data/shared_models/Qwen3.5-35B-A3B`。宿主机或容器需提前具备 Linux aarch64、昇腾驱动、CANN 9.1.0 和可用的 CPython 3.12。
+本例在 `/root/.deeplinkengine-validation` 执行。仓库位于 `/root/DLEngine`，模型权重位于 `/data/shared_models/Qwen3.5-35B-A3B`。宿主机或容器需提前具备 Linux aarch64、昇腾驱动、CANN 9.1.0 和可用的 CPython 3.12。
 
 ## 1. 核对卡号
 
@@ -30,7 +30,7 @@ JSON
 ## 3. 启动本轮验收
 
 ```bash
-python3 /root/DeepLinkEngine/run_all.py \
+python3 /root/DLEngine/run_all.py \
   --config /root/.deeplinkengine-validation/evaluation.json --rerun-b0
 ```
 

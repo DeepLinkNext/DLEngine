@@ -6,7 +6,7 @@ B0 为 ARM64 `quay.io/ascend/vllm-ascend:v0.18.0`，原始 OCI manifest 为：
 sha256:2467d259ff068ca4edd7b50b849152910f3c05e435f314639fc06bcc7a00f9fa
 ```
 
-原始 manifest、配置和全部 17 个压缩层已封存到[本仓库 B0 Release](https://github.com/DeepLinkNext/DeepLinkEngine/releases/tag/b0-original018-oci-20261120-v1)，共约 5.93 GB。大 blob 按顺序分片；[索引](b0-oci.json)记录每片和完整原件的大小、SHA-256 与下载入口。
+原始 manifest、配置和全部 17 个压缩层已封存到[本仓库 B0 Release](https://github.com/DeepLinkNext/DLEngine/releases/tag/b0-original018-oci-20261120-v1)，共约 5.93 GB。大 blob 按顺序分片；[索引](b0-oci.json)记录每片和完整原件的大小、SHA-256 与下载入口。
 
 根目录一键评测自动准备这些原件，再交给既有冻结恢复器重建 B0。无需 Docker 服务，也不依赖测试时能访问 Quay 的 blob 服务。原始镜像、源码、二进制及镜像内使用条件均保留，恢复后仅应用已冻结的文本适配补丁。
 
