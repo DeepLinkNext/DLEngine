@@ -1,6 +1,6 @@
 # 安装与推理服务
 
-在仓库根目录执行。安装默认跟随上游最新稳定发行版。R10 修订版 2026.11.24.10 的范围和安装核验见[版本说明](versions/2026.11.24.10.md)。Intern-S2 使用 [2026.11.21.10](https://pypi.org/project/vllm-hust-engine/2026.11.21.10/)。引擎源码由发行包提供。
+在 DLEngine 仓库根目录执行。新安装默认选择 [vLLM-HUST Engine](https://github.com/vLLM-HUST/vllm-hust-engine) 在 PyPI 上的最新稳定版，当前为 [R11 `2026.11.26.11`](versions/2026.11.26.11.md)。标准 SDK 使用 35B BF16 TP2 和 `steady-mixed-1536`。其他模型见[多模型配置](https://github.com/vLLM-HUST/vllm-hust-engine/blob/main/model-profiles/r11/README.md)。
 
 ## 安装
 
@@ -11,11 +11,11 @@ python deeplink.py install --out /workspace/deeplink-install \
 
 自动探测 CPython 3.12、加载已安装的 CANN 9.1.0，在专用 venv 中准备依赖，再安装引擎并校验运行时文件。安装不需要权重或评测数据。目标目录须为新目录，安装收据为 `installation.json`。未指定 `--cache` 时，缓存放在安装目录的同级位置。
 
-`engine-selection.json` 记录本次解析的正式版本、源码包及三份原生运行包的 SHA256；全流程沿用该记录。显式安装历史稳定版使用 `--engine-version VERSION`。服务使用指定安装目录的版本，不会在启动时更换引擎。R9 及以后的服务通过安装包提供的启动 API 选择模型及 worker，避免在下游另写 Qwen 或书生专用启动器。
+`engine-selection.json` 记录本次解析的正式版本、源码包及三份原生运行包的 SHA256；全流程沿用该记录。要固定 R11，在上述命令中加 `--engine-version 2026.11.26.11`。安装历史版本时改填对应版本号。服务使用指定安装目录的版本，不会在启动时更换引擎。R9 及以后的服务通过安装包提供的启动 API 选择模型及 worker，避免在下游另写 Qwen 或书生专用启动器。
 
 缓存位于 NFS 时优先使用本机磁盘存放 SDK 和私有 Python，逐文件核对 SHA-256，保留持久原件，并在本机缓存丢失后恢复。可设置 `DEEPLINKENGINE_RUNTIME_CACHE` 指定至少 10 GiB 的本机目录；默认探测无可用本机盘时沿用 NFS。
 
-可用 `--wheelhouse /path/to/packages` 指定已下载的包，`--python /path/to/python3.12`、`--cann-home /path/to/cann` 指定安装环境。已有满足版本要求的专用 venv 可通过 `--use-environment /path/to/venv/bin/python` 显式复用。Python 包可自动补齐。运行 R10 服务前准备昇腾驱动、CANN 9.1.0、ATB 和模型权重。服务读取 `/usr/local/Ascend/cann-9.1.0` 与 `/usr/local/Ascend/nnal/atb`，原生算子要求 `libstdc++` 提供 `GLIBCXX_3.4.29`。
+可用 `--wheelhouse /path/to/packages` 指定已下载的包，`--python /path/to/python3.12`、`--cann-home /path/to/cann` 指定安装环境。已有满足版本要求的专用 venv 可通过 `--use-environment /path/to/venv/bin/python` 显式复用。Python 包可自动补齐。运行服务前准备昇腾驱动、CANN 9.1.0、ATB 和模型权重。服务读取 `/usr/local/Ascend/cann-9.1.0` 与 `/usr/local/Ascend/nnal/atb`，原生算子要求 `libstdc++` 提供 `GLIBCXX_3.4.29`。
 
 ## 启动服务
 
@@ -47,8 +47,8 @@ python examples/chat.py "你好" --base-url http://127.0.0.1:8000 --model deepli
 
 ## 版本与下载
 
-- [官方最新稳定源码包](https://pypi.org/project/vllm-hust-engine/)与[R10 ARM64 运行包](https://github.com/vLLM-HUST/vllm-hust-website/releases/tag/engine-wheels-r10-v1)
-- [R9 发行说明](versions/2026.11.19.9.md)与[R8 历史说明](versions/2026.11.17.8.post2.md)
-- [依赖与工具下载中心](https://github.com/DeepLinkNext/DeepLinkEngine/releases/tag/r8-runtime-dependencies-20261119-v1)与[依赖与工具索引](dependencies.json)
+- [官方最新稳定源码包](https://pypi.org/project/vllm-hust-engine/)与[R11 ARM64 运行包](https://github.com/vLLM-HUST/vllm-hust-website/releases/tag/engine-wheels-r11-v1)
+- [R10 修订版](versions/2026.11.24.10.md)、[R9 发行说明](versions/2026.11.19.9.md)与[R8 历史说明](versions/2026.11.17.8.post2.md)
+- [依赖与工具下载中心](https://github.com/DeepLinkNext/DLEngine/releases/tag/r8-runtime-dependencies-20261119-v1)与[依赖与工具索引](dependencies.json)
 - [基础依赖清单](r8-lock.json)与[测试工具版本清单](../benchmark/one-click-lock.json)
 - [测试与复核](../benchmark/README.md)

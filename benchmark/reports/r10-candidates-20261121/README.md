@@ -30,4 +30,4 @@ HLE 和 FrontierScience 的裁判请求独立于求解器吞吐。各份汇总�
 [原始 r10](https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/82f7cb195ac3076b485fad875ef3c6c72c5cf612/reports/r10-fixed-five-20261120/README.md)和[早期原生 RMS 四项复查](https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/82f7cb195ac3076b485fad875ef3c6c72c5cf612/reports/r10-native-rms-20261121/README.md)可按原运行身份核对。
 [来源清单](../../provenance.json)固定两份机器可读汇总的源提交、字节数和 SHA-256。
 
-这两份是候选性能与质量记录。DeepLinkEngine 的稳定入口见[引擎安装说明](../../../engine/README.md)，完整送测判定见[公开 B0/B1 页面](https://vllm-hust.sage.org.ai/b0-b1.html?release=r9)。
+这两份是候选性能与质量记录。DLEngine 的稳定入口见[引擎安装说明](../../../engine/README.md)，完整送测判定见[公开 B0/B1 页面](https://vllm-hust.sage.org.ai/b0-b1.html?release=r9)。

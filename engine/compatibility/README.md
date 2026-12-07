@@ -4,7 +4,7 @@
 
 `opencv-python-headless==5.0.0.93+deeplink.np126` 保留官方 ARM64 轮包的全部原生库和 Python 载荷，只调整版本标识、CPython 3.12 使用范围、NumPy 依赖声明及对应 RECORD。53 个已安装文件与官方轮包逐字节一致，58 个载荷文件在适配包中保持原哈希；[来源与逐文件记录](opencv-numpy126-provenance.json)随包提供。原使用条件保留。
 
-该包随[中央依赖下载中心](https://github.com/DeepLinkNext/DeepLinkEngine/releases/tag/r8-runtime-dependencies-20261119-v1)提供，一键安装自动下载验哈希并安装，随后按冻结版本约束补齐推理服务的完整传递依赖。冻结的四个核心发行包、SDK 和 MOD 源码不变。
+该包随[中央依赖下载中心](https://github.com/DeepLinkNext/DLEngine/releases/tag/r8-runtime-dependencies-20261119-v1)提供，一键安装自动下载验哈希并安装，随后按冻结版本约束补齐推理服务的完整传递依赖。冻结的四个核心发行包、SDK 和 MOD 源码不变。
 
 CI 下载官方原包和兼容包，核对完整清单、逐文件内容及 RECORD：
 
