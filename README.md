@@ -1,10 +1,10 @@
 # DLEngine
 
-DLEngine 提供昇腾推理服务、安装和评测入口。引擎由 [vLLM-HUST Engine](https://github.com/vLLM-HUST/vllm-hust-engine) 通过 PyPI 发布，源码随发行包提供。
+DLEngine 是 DeepLinkNext 社区面向国产算力的推理引擎，由华中科技大学牵头的课题四团队研发。开发者可以在昇腾上部署模型、启动兼容 OpenAI 接口的推理服务，并运行配套评测。师生可从[在线工作站](https://ws.sage.org.ai/)直接使用推理服务。
 
 ## 安装与使用
 
-新安装默认从 [PyPI](https://pypi.org/project/vllm-hust-engine/) 选择最新稳定版。当前为 [R11 `2026.11.26.11`](engine/versions/2026.11.26.11.md)。标准配置使用 Qwen3.5-35B-A3B BF16、TP2 和 `steady-mixed-1536`。在 Linux ARM64 上准备 CPython 3.12、CANN 9.1.0、驱动、两张昇腾 910B2 和模型权重。也可[下载仓库源码](https://api.github.com/repos/DeepLinkNext/DLEngine/tarball/main)。
+安装程序从 [PyPI](https://pypi.org/project/vllm-hust-engine/) 获取引擎发行包和配套源码，默认选择最新稳定版。当前为 [R11 `2026.11.26.11`](engine/versions/2026.11.26.11.md)。标准配置使用 Qwen3.5-35B-A3B BF16、TP2 和 `steady-mixed-1536`。在 Linux ARM64 上准备 CPython 3.12、CANN 9.1.0、驱动、两张昇腾 910B2 和模型权重。也可[下载仓库源码](https://api.github.com/repos/DeepLinkNext/DLEngine/tarball/main)。
 
 ```sh
 git clone https://github.com/DeepLinkNext/DLEngine.git
