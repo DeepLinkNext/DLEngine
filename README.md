@@ -34,9 +34,9 @@ python examples/chat.py "你好，请介绍一下自己"
 
 ## 测试与报告
 
-**R11** 的 35B 标准配置通过 [4.1–4.4 全量验收](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/c78d19ee59ee907d737c40674d58b3977c72997d/reports/r11-35b-steady-mixed-1536-full-20261126/README.md)。4.1 有效算力效率下界为 96.47%，4.3 按原 1.25 倍门槛通过。该结果仅适用于报告中的 35B 工况。9B 与 Intern-S2-Preview 的运行时见[多模型配置](https://github.com/vLLM-HUST/vllm-hust-engine/blob/main/model-profiles/r11/README.md)。
+**R11** 的 35B 标准配置通过 [4.1–4.4 全量验收](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/c78d19ee59ee907d737c40674d58b3977c72997d/reports/r11-35b-steady-mixed-1536-full-20261126/README.md)。4.1 有效算力效率下界为 96.47%，4.3 按原 1.25 倍门槛通过。该结果仅适用于报告中的 35B 工况。9B 与 Intern-S2-Preview 的运行时见[多模型配置（需仓库权限）](https://github.com/vLLM-HUST/vllm-hust-engine/blob/main/model-profiles/r11/README.md)。
 
-**历史 R10 修订版** `2026.11.24.10` 的 Qwen3.5-35B-A3B BF16 TP2 已完成固定 original018 同卡全量验收。4.1、4.2、4.4 两档达标。4.3 的 16K 里程碑达标，32K 五个窗口的 TTFT P95 波动为 2.031 倍，超过 2 倍结题门槛。4K–8K、16K–24K、32K–48K 专项使用 Terminal-Bench 2.1 公开历史离线回放，并发 8。 [本轮完整结果](https://github.com/vLLM-HUST/vllm-hust-benchmark/blob/70330385dfff597e1f7b83af6768d0356fd51f42/reports/r10-35b-paired-full-20261125/README.md) · [复算来源与哈希](evidence/r10-35b-full-acceptance-20261125.json) · [发行版及早期 V5 记录](engine/versions/2026.11.24.10.md)
+**历史 R10 修订版** `2026.11.24.10` 的 Qwen3.5-35B-A3B BF16 TP2 已完成固定 original018 同卡全量验收。4.1、4.2、4.4 两档达标。4.3 的 16K 里程碑达标，32K 五个窗口的 TTFT P95 波动为 2.031 倍，超过 2 倍结题门槛。4K–8K、16K–24K、32K–48K 专项使用 Terminal-Bench 2.1 公开历史离线回放，并发 8。 [本轮完整结果](https://github.com/vLLM-HUST/llm-workloads-and-benchmarks/blob/70330385dfff597e1f7b83af6768d0356fd51f42/reports/r10-35b-paired-full-20261125/README.md) · [复算来源与哈希](evidence/r10-35b-full-acceptance-20261125.json) · [发行版及早期 V5 记录](engine/versions/2026.11.24.10.md)
 
 单组实验用 `--engine` 选择 B0/B1，用 `--controllers kv-control,instance-scaling` 选择 RIDE 控制器；省略即运行引擎基线。见 [单组实验命令与站点配置](benchmark/unified-commands.md)。完成 MMLU-Pro 200 题长回答实验后，可[离线复核最终选项与截断](benchmark/unified-commands.md#复核-mmlu-pro-最终选项)，原始分数保持不变。
 

@@ -67,7 +67,7 @@ python deeplink.py control-plane run --scope 4.1 \
 
 也可把前缀换为 `python run_all.py control-plane`，或在限流层仓库直接调用原入口。已封存的原生计时和算量观察均匹配时，命令在 CPU 上复算。缺一项时提供站点、安装目录、运行后缀和授权截止，仅调度缺失阶段。终端与 `delivery/section-4.1.json` 提供同一组效率、参考上界及门槛结论。
 单组请求用上文的 `benchmark`，其整批时延和吞吐另由 `compare` 读取。
-[Control Plane 一键实验及原件清单](https://github.com/vLLM-HUST/request-throttling-controller/blob/main/experiments/vllm_hust_benchmark/README.md)
+[Control Plane 一键实验及原件清单（需仓库权限）](https://github.com/vLLM-HUST/request-throttling-controller/blob/main/experiments/vllm_hust_benchmark/README.md)
 
 ## 准备站点
 
@@ -91,14 +91,14 @@ python "$CONTROL_REPO/scripts/prepare_ride_dependencies.py" \
 cp configs/request-throttling.example.json configs/request-throttling.json
 ```
 
-[Controller 依赖制备及 RIDE local 启停脚本](https://github.com/vLLM-HUST/request-throttling-controller/pull/7)
+[Controller 依赖制备及 RIDE local 启停脚本（需仓库权限）](https://github.com/vLLM-HUST/request-throttling-controller/pull/7)
 
 ### 复核 MMLU-Pro 最终选项
 
-完成 `experiments/mmlu-pro-200-out8192.json` 单组实验后，可用 [R11 的终答复核方法](https://github.com/vLLM-HUST/vllm-hust-engine/blob/0905a070042d65e421d198ecfe6f728e26e6d51b/experiments/r11-isolated/final_answer.py) 检查推理过程中提到的选项是否混入判分。第一个参数为 `BENCHMARK_OUTPUT` 指向的目录，第二个参数为原始数据包中含 `verified-mmlu-quality-inputs.json` 和 `mmlu-quality018-r2` 的 `mmlu/inputs` 目录。无需启动模型。
+完成 `experiments/mmlu-pro-200-out8192.json` 单组实验后，可用 [R11.1 的终答复核工具](../tools/R11.1.md) 检查推理过程中提到的选项是否混入判分。第一个参数为 `BENCHMARK_OUTPUT` 指向的目录，第二个参数为原始数据包中含 `verified-mmlu-quality-inputs.json` 和 `mmlu-quality018-r2` 的 `mmlu/inputs` 目录。无需启动模型。
 
 ```bash
-python -B benchmark/scripts/audit_mmlu_final.py "$RUN" "$MMLU_INPUTS"
+python -IB tools/r11_1.py mmlu "$RUN" "$MMLU_INPUTS"
 ```
 
 工具只读本地记录，核对冻结题单、请求正文、逐题结果和压缩 SSE 流。只处理完整的 200 题，缺题、重复、输入摘要不符或记录损坏时退出报错。适用于内联思考结束标记 `</think>` 或独立推理字段，读取可见正文末尾的 `answer is A` 或 `answer is (A)`。不支持的模板、缺少推理边界或缺少明确终答计入 `unresolved`，达到长度上限计入 `length`。
@@ -117,6 +117,6 @@ python deeplink.py compare --deployment /workspace/deeplink-r8/sdk \
 
 复现已制备的 RIDE R8 program-cache 实验环境时，可以在站点 B1 的 `argv` 中指定 `bash benchmark/serve_frozen_r8.sh LAUNCHER RUNTIME {output}/worker DEADLINE`。四项分别为 RIDE 冻结启动包所在目录、已核验运行时目录、本次新目录和站点服务租约截止 Unix 秒数。适配器校验冻结清单的摘要，再调用 RIDE 原有的运行时复用、模型预检和前台启动逻辑。可共享的启动代码和校验值随本仓库交付，机器上的模型、已安装依赖及分配卡号由站点提供。
 
-MMLU 客户端沿用 Controller 仓冻结的 [MMLU 流式读取实现](https://github.com/vLLM-HUST/request-throttling-controller/blob/3bf91fbb2b5cdd8fd0bd5de94774c26ca651eb35/experiments/vllm_hust_benchmark/website/profile_streaming_transport.py)，增加用于两端关联请求的跟踪头。流须包含 HTTP 200、结束原因、有效 token 用量及终止事件。首个输出 token 包含引擎返回的 `reasoning` 或最终文本，首个最终文本时间单独保存。评分只读 `content`。到达长度上限而仅返回 `reasoning` 时，单独统计为完整响应、零最终答案，保留原始流。
+MMLU 客户端沿用 [本仓库的流式读取实现](profile_streaming_transport.py)，基于 [Controller 冻结源码（需仓库权限）](https://github.com/vLLM-HUST/request-throttling-controller/blob/3bf91fbb2b5cdd8fd0bd5de94774c26ca651eb35/experiments/vllm_hust_benchmark/website/profile_streaming_transport.py)，增加用于两端关联请求的跟踪头。流须包含 HTTP 200、结束原因、有效 token 用量及终止事件。首个输出 token 包含引擎返回的 `reasoning` 或最终文本，首个最终文本时间单独保存。评分只读 `content`。到达长度上限而仅返回 `reasoning` 时，单独统计为完整响应、零最终答案，保留原始流。
 
 四组实测、逐请求限流证据及原始输出预算的单题补验见[2026-11-24 单实例 TP2 真机验收报告](reports/unified-mmlu-20261124/README.md)。

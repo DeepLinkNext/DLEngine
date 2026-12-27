@@ -1,6 +1,6 @@
 # 安装与推理服务
 
-在 DLEngine 仓库根目录执行。新安装默认选择 [vLLM-HUST Engine](https://github.com/vLLM-HUST/vllm-hust-engine) 在 PyPI 上的最新稳定版，当前为 [R11 `2026.11.26.11`](versions/2026.11.26.11.md)。标准 SDK 使用 35B BF16 TP2 和 `steady-mixed-1536`。其他模型见[多模型配置](https://github.com/vLLM-HUST/vllm-hust-engine/blob/main/model-profiles/r11/README.md)。
+在 DLEngine 仓库根目录执行。新安装默认选择 [vLLM-HUST Engine](https://pypi.org/project/vllm-hust-engine/) 在 PyPI 上的最新稳定版，当前为 [R11 `2026.11.26.11`](versions/2026.11.26.11.md)。标准 SDK 使用 35B BF16 TP2 和 `steady-mixed-1536`。其他模型见[多模型配置（需仓库权限）](https://github.com/vLLM-HUST/vllm-hust-engine/blob/main/model-profiles/r11/README.md)。
 
 ## 安装
 
