@@ -2,6 +2,12 @@
 
 DLEngine 是 DeepLinkNext 社区面向国产算力的推理引擎，由华中科技大学牵头的课题四团队研发。开发者可以在昇腾上部署模型、启动兼容 OpenAI 接口的推理服务，并运行配套评测。师生可从[在线工作站](https://ws.sage.org.ai/)直接使用推理服务。
 
+## R11.1 工具链
+
+[社区工具包](https://github.com/DeepLinkNext/DLEngine/releases/tag/dlengine-tools-v20261227-r11-1) · [离线复核指南](tools/R11.1.md)
+
+下载社区工具包，或在本仓库执行 `python -IB tools/r11_1.py self-test`。支持复算 9B 开发对照、核验 MMLU-Pro 终答和截断，无需模型或设备。默认推理引擎仍为 R11。R12 多实例联动正在验证，尚未发布。
+
 ## 安装与使用
 
 安装程序从 [PyPI](https://pypi.org/project/vllm-hust-engine/) 获取引擎发行包和配套源码，默认选择最新稳定版。当前为 [R11 `2026.11.26.11`](engine/versions/2026.11.26.11.md)。标准配置使用 Qwen3.5-35B-A3B BF16、TP2 和 `steady-mixed-1536`。在 Linux ARM64 上准备 CPython 3.12、CANN 9.1.0、驱动、两张昇腾 910B2 和模型权重。也可[下载仓库源码](https://api.github.com/repos/DeepLinkNext/DLEngine/tarball/main)。
