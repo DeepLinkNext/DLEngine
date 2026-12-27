@@ -91,7 +91,8 @@ def frozen(inputs):
 
 
 def audit(run, cases):
-    config = read(ROOT / "experiments/mmlu-pro-200-out8192.json")
+    config = read(ROOT / "experiments/mmlu-pro-200-out8192.json",
+                  "7c8c5b99b5cf80f28c17178a01052bb770e4746f36ba465ef987482c032c221a")
     require(read(run / "plan.json")["workload"] == config, "Expected out8192 workload")
     require(read(run / "status.json")["status"] == "completed", "Incomplete run")
     stats = read(run / "measurement.json")
