@@ -93,6 +93,18 @@ cp configs/request-throttling.example.json configs/request-throttling.json
 
 [Controller 依赖制备及 RIDE local 启停脚本](https://github.com/vLLM-HUST/request-throttling-controller/pull/7)
 
+### 复核 MMLU-Pro 最终选项
+
+完成 `experiments/mmlu-pro-200-out8192.json` 单组实验后，可用 [R11 的终答复核方法](https://github.com/vLLM-HUST/vllm-hust-engine/blob/0905a070042d65e421d198ecfe6f728e26e6d51b/experiments/r11-isolated/final_answer.py) 检查推理过程中提到的选项是否混入判分。第一个参数为 `BENCHMARK_OUTPUT` 指向的目录，第二个参数为原始数据包中含 `verified-mmlu-quality-inputs.json` 和 `mmlu-quality018-r2` 的 `mmlu/inputs` 目录。无需启动模型。
+
+```bash
+python -B benchmark/scripts/audit_mmlu_final.py "$RUN" "$MMLU_INPUTS"
+```
+
+工具只读本地记录，核对冻结题单、请求正文、逐题结果和压缩 SSE 流。只处理完整的 200 题，缺题、重复、输入摘要不符或记录损坏时退出报错。适用于内联思考结束标记 `</think>` 或独立推理字段，读取可见正文末尾的 `answer is A` 或 `answer is (A)`。不支持的模板、缺少推理边界或缺少明确终答计入 `unresolved`，达到长度上限计入 `length`。
+
+输出仅含汇总。`correct`、`wrong`、`unresolved`、`length` 合计应为 200。此项诊断不覆盖[冻结评分规则](../datasets/mmlu-fixed200.json)，原始成绩与截断记录保持不变。
+
 ## 复核结果
 
 ```bash
